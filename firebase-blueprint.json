@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and portal role profile for Anadkat Academy.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "role": { "type": "string", "enum": ["TEACHER", "STUDENT"] },
+        "roleStatus": { "type": "string", "enum": ["APPROVED", "PENDING", "REJECTED"] },
+        "displayName": { "type": "string", "description": "Full legal name." },
+        "email": { "type": "string" },
+        "studentPhone": { "type": "string", "description": "10-digit student mobile number (required for students)." },
+        "parentPhone": { "type": "string", "description": "10-digit parent mobile number (required for students)." },
+        "address": { "type": "string", "description": "Full residential address (required for students)." },
+        "board": { "type": "string", "enum": ["ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "grade": { "type": "integer", "description": "Class level 6 to 12." },
+        "stream": { "type": "string", "enum": ["FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "branch": { "type": "string", "enum": ["GGC", "GOTA", "NEW_RANIP"] },
+        "rollNumber": { "type": "string" },
+        "subjects": { "type": "string" },
+        "profileComplete": { "type": "boolean" },
+        "alertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "role", "roleStatus", "displayName", "profileComplete", "alertsEnabled", "createdAt", "updatedAt"]
+    },
+    "AcademyBatch": {
+      "title": "AcademyBatch",
+      "description": "Academic batch cohort for Classes 6-12 across boards and streams.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "board": { "type": "string", "enum": ["ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "grade": { "type": "integer" },
+        "stream": { "type": "string", "enum": ["FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "branch": { "type": "string", "enum": ["GGC", "GOTA", "NEW_RANIP"] },
+        "schedule": { "type": "string" },
+        "subjects": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "board", "grade", "stream", "schedule", "subjects", "teacherUid", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Enrolled student roster, contact profile, fee ledger summary, and attendance totals.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "board": { "type": "string", "enum": ["ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "grade": { "type": "integer" },
+        "stream": { "type": "string", "enum": ["FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "branch": { "type": "string", "enum": ["GGC", "GOTA", "NEW_RANIP"] },
+        "batchId": { "type": "string" },
+        "studentPhone": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "totalAnnualFee": { "type": "integer" },
+        "paidFee": { "type": "integer" },
+        "feeStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "PENDING"] },
+        "attendancePresent": { "type": "integer" },
+        "attendanceTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fullName", "board", "grade", "stream", "studentPhone", "parentPhone", "address", "totalAnnualFee", "paidFee", "feeStatus", "attendancePresent", "attendanceTotal", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance mark for a student within a batch.",
+      "type": "object",
+      "properties": {
+        "batchId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentOwnerUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "subject": { "type": "string" },
+        "markedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["batchId", "studentId", "studentOwnerUid", "studentName", "date", "status", "markedByUid", "updatedAt"]
+    },
+    "FeePayment": {
+      "title": "FeePayment",
+      "description": "Immutable tuition fee installment receipt.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentOwnerUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "paymentMode": { "type": "string", "enum": ["UPI", "CASH", "BANK_TRANSFER", "CHEQUE"] },
+        "installmentLabel": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "paidAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentOwnerUid", "studentName", "amountInr", "paymentMode", "installmentLabel", "receiptNumber", "recordedByUid", "paidAt"]
+    },
+    "HomeworkAssignment": {
+      "title": "HomeworkAssignment",
+      "description": "Homework assignment published by teachers with optional photo/PDF media attachment.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "subject": { "type": "string" },
+        "batchId": { "type": "string" },
+        "board": { "type": "string", "enum": ["ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "grade": { "type": "integer" },
+        "stream": { "type": "string", "enum": ["FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "dueDate": { "type": "string" },
+        "submissionType": { "type": "string", "enum": ["HOME_PDF_REQUIRED", "OPTIONAL_PDF", "NOTEBOOK_ONLY"] },
+        "attachmentName": { "type": "string" },
+        "attachmentMimeType": { "type": "string" },
+        "attachmentSizeBytes": { "type": "integer" },
+        "attachmentChunkCount": { "type": "integer" },
+        "externalLinkUrl": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "instructions", "subject", "board", "grade", "stream", "dueDate", "submissionType", "attachmentSizeBytes", "attachmentChunkCount", "authorUid", "authorName", "createdAt", "updatedAt"]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "Chunked Base64 binary payload stored under homework or homeworkSubmissions.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "ownerUid", "createdAt"]
+    },
+    "HomeworkSubmission": {
+      "title": "HomeworkSubmission",
+      "description": "Student PDF homework submission linked to an assignment.",
+      "type": "object",
+      "properties": {
+        "homeworkId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentOwnerUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "externalLinkUrl": { "type": "string" },
+        "studentNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "REVIEWED", "NEEDS_REVISION"] },
+        "teacherFeedback": { "type": "string" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homeworkId", "studentId", "studentOwnerUid", "studentName", "fileSizeBytes", "chunkCount", "status", "submittedAt", "updatedAt"]
+    },
+    "TestResult": {
+      "title": "TestResult",
+      "description": "Individual student score for an academy unit or board mock test.",
+      "type": "object",
+      "properties": {
+        "testTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "batchId": { "type": "string" },
+        "board": { "type": "string", "enum": ["ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "grade": { "type": "integer" },
+        "stream": { "type": "string", "enum": ["FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "studentId": { "type": "string" },
+        "studentOwnerUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "gradeLabel": { "type": "string" },
+        "examDate": { "type": "string" },
+        "remarks": { "type": "string" },
+        "publishedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testTitle", "subject", "board", "grade", "stream", "studentId", "studentOwnerUid", "studentName", "marksObtained", "maxMarks", "percentage", "gradeLabel", "examDate", "publishedByUid", "createdAt", "updatedAt"]
+    },
+    "ExamUpdate": {
+      "title": "ExamUpdate",
+      "description": "Real-time academy announcement, exam schedule, or homework notification.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["EXAM_SCHEDULE", "RESULT_PUBLISHED", "TIMETABLE_CHANGE", "HOMEWORK_POSTED", "GENERAL"] },
+        "targetBoard": { "type": "string", "enum": ["ALL", "ICSE_ISC", "CBSE", "GSEB", "IB"] },
+        "targetGrade": { "type": "integer" },
+        "targetStream": { "type": "string", "enum": ["ALL", "FOUNDATION", "SCIENCE", "COMMERCE", "HUMANITIES"] },
+        "batchId": { "type": "string" },
+        "examDate": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "important": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "targetBoard", "targetGrade", "targetStream", "authorUid", "authorName", "important", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "UserProfile" }, "description": "User profiles and portal role assignments." },
+    "/batches/{batchId}": { "schema": { "$ref": "AcademyBatch" }, "description": "Class cohorts for Grades 6-12 across boards/streams." },
+    "/students/{studentId}": { "schema": { "$ref": "StudentRecord" }, "description": "Student roster, mandatory contacts/address, and ledgers." },
+    "/attendance/{recordId}": { "schema": { "$ref": "AttendanceRecord" }, "description": "Daily attendance records." },
+    "/feePayments/{paymentId}": { "schema": { "$ref": "FeePayment" }, "description": "Immutable fee payment receipts." },
+    "/homework/{homeworkId}": { "schema": { "$ref": "HomeworkAssignment" }, "description": "Homework assignments posted by teachers." },
+    "/homework/{homeworkId}/chunks/{chunkId}": { "schema": { "$ref": "FileChunk" }, "description": "Chunked Base64 media/PDF attachments for homework." },
+    "/homeworkSubmissions/{submissionId}": { "schema": { "$ref": "HomeworkSubmission" }, "description": "Student PDF submissions." },
+    "/homeworkSubmissions/{submissionId}/chunks/{chunkId}": { "schema": { "$ref": "FileChunk" }, "description": "Chunked Base64 PDF payloads for submissions." },
+    "/testResults/{resultId}": { "schema": { "$ref": "TestResult" }, "description": "Student test scores and remarks." },
+    "/examUpdates/{updateId}": { "schema": { "$ref": "ExamUpdate" }, "description": "Exam schedule updates and notices." }
+  }
+}

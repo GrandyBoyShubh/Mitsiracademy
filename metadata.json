@@ -1,0 +1,6 @@
+{
+  "name": "Anadkat Academy",
+  "description": "MIT Sir's Anadkat Academy (Ahmedabad) dual-portal coaching app with Google Sign-In, attendance tracking, fee management, homework media/PDF uploads, test results, analytics, and live exam updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
